@@ -3,27 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our reviews</title>
+  <title>VRS reviews</title>
   <style>
     :root {
       --bg: #f5f6f8;
-      --surface: #ffffff;
-      --border: #dde0e6;
       --text: #1c1e24;
-      --muted: #666b78;
-      --btn: #1c1e24;
-      --btn-text: #ffffff;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #14161b;
-        --surface: #1c1f26;
-        --border: #2d313b;
         --text: #eceef3;
-        --muted: #9aa0ae;
-        --btn: #eceef3;
-        --btn-text: #14161b;
         color-scheme: dark;
       }
     }
@@ -41,79 +31,15 @@
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
-    .account {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 52px;
-      padding: 8px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    .account img { width: 36px; height: 36px; border-radius: 50%; background: var(--border); }
-    .account .name { font-weight: 600; line-height: 1.2; }
-    .account .handle { color: var(--muted); font-size: .85rem; }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border: 0;
-      border-radius: 10px;
-      background: var(--btn);
-      color: var(--btn-text);
-      font: inherit;
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
       font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
     }
-    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 6px 12px; font-size: .85rem; }
-    .btn:focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px; }
-    [hidden] { display: none !important; }
-    .error { color: #d23b3b; font-size: .9rem; margin: 0; }
   </style>
 </head>
 <body>
   <h1>Our reviews</h1>
-
-  <div id="loggedOut" hidden>
-    <a class="btn" href="/auth/roblox">Log in with Roblox</a>
-  </div>
-
-  <div id="loggedIn" class="account" hidden>
-    <img id="avatar" alt="" width="36" height="36">
-    <div>
-      <div class="name" id="displayName"></div>
-      <div class="handle" id="username"></div>
-    </div>
-    <a class="btn ghost" href="/auth/logout">Log out</a>
-  </div>
-
-  <p class="error" id="error" hidden></p>
-
   <iframe src="https://reviewlybot.xyz/embed/vrs-official" width="380" height="520" style="border:0;border-radius:16px;max-width:100%" loading="lazy" title="Our reviews"></iframe>
-
-  <script>
-    const params = new URLSearchParams(location.search);
-    if (params.get('error')) {
-      const el = document.getElementById('error');
-      el.textContent = 'Roblox login didn’t complete. Please try again.';
-      el.hidden = false;
-      history.replaceState(null, '', location.pathname);
-    }
-
-    fetch('/api/me', { credentials: 'same-origin' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(user => {
-        if (!user) throw new Error('not logged in');
-        document.getElementById('displayName').textContent = user.name || user.username;
-        document.getElementById('username').textContent = '@' + user.username;
-        if (user.picture && user.picture.startsWith('https://')) {
-          document.getElementById('avatar').src = user.picture;
-        }
-        document.getElementById('loggedIn').hidden = false;
-      })
-      .catch(() => { document.getElementById('loggedOut').hidden = false; });
-  </script>
 </body>
 </html>
